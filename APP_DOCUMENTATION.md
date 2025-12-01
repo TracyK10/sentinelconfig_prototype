@@ -766,4 +766,4 @@ SentinelConfig transforms security from a manual burden into an automated capabi
 
 **Document Version**: 1.0  
 **Last Updated**: December 2025  
-**Maintained By**: SentinelConfig Development Team
+**Maintained By**: Karanja Tracy, Lekishep Theophilus, Muhura Waweru
