@@ -10,12 +10,15 @@ const Sidebar = ({ currentView, onNavigate }) => {
 
   return (
     <div className="w-64 bg-blue-900 text-white h-screen flex flex-col">
-      {/* App Header */}
+      {/* App Header - Clickable Logo */}
       <div className="p-6 border-b border-blue-800">
-        <div className="flex items-center gap-3">
+        <button
+          onClick={() => onNavigate('dashboard')}
+          className="flex items-center gap-3 hover:opacity-80 transition-opacity w-full"
+        >
           <Shield className="w-8 h-8" />
           <h1 className="text-xl font-bold">SentinelConfig</h1>
-        </div>
+        </button>
       </div>
 
       {/* Navigation */}

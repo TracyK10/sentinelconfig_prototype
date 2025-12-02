@@ -1,8 +1,10 @@
 # SentinelConfig Demo Script - Screenplay Format
 
-**Duration:** 3-4 minutes  
+**Duration:** 5-6 minutes  
 **Format:** Prescriptive click-by-click instructions  
-**Objective:** Demonstrate compliance monitoring, drift remediation, system management, policy upload, and data persistence
+**Objective:** Demonstrate compliance monitoring, drift simulation, remediation, system inspection, policy management, and interactive features
+
+> 📖 **Documentation:** See [APP_DOCUMENTATION.md](APP_DOCUMENTATION.md) for detailed feature explanations
 
 ---
 
@@ -22,7 +24,7 @@
 
 ---
 
-## ACT 1: Dashboard Overview (30 seconds)
+## ACT 1: Dashboard Overview & Fleet Status (40 seconds)
 
 ### NARRATOR (You):
 > "Welcome to **SentinelConfig** - an automated security hardening platform. Let me show you how it monitors CIS Benchmark compliance across our infrastructure."
@@ -35,23 +37,23 @@
 
 ### ACTION: Hover over each stats card
 1. **Move cursor to "Compliance Score" card**
-   - SAY: *"We're maintaining a 67% compliance rate across 3 systems."*
+   - SAY: *"We're maintaining a 67% compliance rate across 12 managed systems."*
    
 2. **Move cursor to "Active Drifts" card**
-   - SAY: *"But we have 1 active drift - a red flag that needs immediate attention."*
+   - SAY: *"But we have 4 active drifts - red flags that need immediate attention."*
    
 3. **Move cursor to "Last Audit" card**
-   - SAY: *"Our systems are continuously monitored - last audit was 12 minutes ago."*
+   - SAY: *"Our systems are continuously monitored - last audits range from 3 to 58 minutes ago."*
 
 ### ACTION: Scroll down slightly
 - Show the systems table
 
 ### NARRATOR:
-> "Here's our systems table. Notice **db-node-02** has a red 'Drift Detected' badge. Let's investigate."
+> "Here's our managed fleet - 12 systems across diverse infrastructure: web servers, databases, API gateways, worker nodes, storage, mail relay, monitoring, load balancer, VPN, and backup systems. Notice the mix of red 'Drift Detected' and green 'Compliant' badges."
 
 ---
 
-## ACT 2: Drift Investigation & Remediation (40 seconds)
+## ACT 2: Drift Investigation & Remediation (45 seconds)
 
 ### SCENARIO A: Drift Remediation
 
@@ -92,74 +94,142 @@
 - **WATCH** the status change from red to green
 
 ### NARRATOR:
-> "Behind the scenes, SentinelConfig uses Terraform to apply the correct configuration. And there we go - **db-node-02** is now compliant. The data is automatically saved to browser storage."
+> "Behind the scenes, SentinelConfig uses Terraform to apply the correct configuration. And there we go - **db-node-02** is now compliant. The compliance score updated from 67% to 75%."
 
 ---
 
-## ACT 3: Adding a New System (40 seconds)
+## ACT 3: Compliant System Inspection (30 seconds)
 
-### SCENARIO B: Data Entry & Persistence
+### SCENARIO B: Viewing Compliant System Details
+
+### ACTION 1: Click a compliant system
+- **CLICK** on the green **"Compliant"** badge in the **monitor-prometheus-01** row
+
+### NARRATOR:
+> "Unlike traditional tools that only show failures, SentinelConfig lets you inspect compliant systems too."
+
+### ACTION 2: Review the modal
+- **WAIT** for System Details modal to appear
+- **OBSERVE** the green theme and shield icon
+
+### NARRATOR:
+> "The System Details modal shows this Ubuntu server at 10.0.6.25 is passing all security controls."
+
+### ACTION 3: Scroll through passing controls
+- **SCROLL** slightly within modal to show all 6 controls
+
+### NARRATOR:
+> "Here are 6 CIS controls that are passing: SSH Protocol 2, SSH root login disabled, cramfs filesystem disabled, IP forwarding disabled, auditd enabled, and password complexity configured. All green checkmarks."
+
+### ACTION 4: Point to the info box
+- Move cursor to the blue "Secure Baseline Active" box
+
+### NARRATOR:
+> "The system confirms it's fully compliant with the CIS Ubuntu Linux 22.04 Benchmark. No  action required."
+
+### ACTION 5: Close modal
+- **CLICK** the "Close" button
+
+---
+
+## ACT 4: Drift Simulation (Chaos Mode) (40 seconds)
+
+### SCENARIO C: Dynamic Drift Injection
+
+### NARRATOR:
+> "Now let me show you something unique - we can simulate configuration drift in real-time to demonstrate how the system reacts."
+
+### ACTION 1: Point to Simulate Drift button
+- Move cursor to the orange/red **"⚠️ Simulate Drift"** button
+
+### NARRATOR:
+> "This Chaos Mode feature randomly selects a compliant system and injects drift."
+
+### ACTION 2: Click Simulate Drift
+- **CLICK** the **"⚠️ Simulate Drift"** button
+
+### ACTION 3: Watch the reaction
+- **WATCH** toast notification: "⚠️ Configuration drift injected into [hostname]!"
+- **OBSERVE** which system turned red (e.g., "worker-node-01")
+- **OBSERVE** Compliance Score drop (75% → 67%)
+- **OBSERVE** Active Drifts increase (3 → 4)
+
+### NARRATOR:
+> "And there it is - worker-node-01 just went from compliant to drift detected. The compliance score immediately dropped to 67%, and our active drift count increased. This demonstrates real-time monitoring and instant feedback."
+
+### ACTION 4: Show the newly drifted system
+- **SCROLL** to find the system that just turned red
+- **POINT** to its red badge
+
+### NARRATOR:
+> "In a real environment, this would trigger alerts to the security team, create a ticket, and potentially auto-remediate depending on your policies."
+
+---
+
+## ACT 5: Adding a New System (40 seconds)
+
+### SCENARIO D: Fleet Expansion
 
 ### ACTION 1: Navigate to Systems view
 - **CLICK** **"Systems"** in the left sidebar
 
 ### NARRATOR:
-> "Let's navigate to the Systems view for a detailed look at our infrastructure."
+> "Let's look at our complete fleet inventory."
 
 ### ACTION 2: Show the table
 - **WAIT** for view to load
-- **SCROLL** down slightly to show the full table
+- **SCROLL** to show all 12 systems
 
 ### NARRATOR:
-> "Here we have a comprehensive table with hostname, IP, OS version, CIS profile, last scan time, and compliance status for all managed systems."
+> "Here we have comprehensive details: hostname, IP address, OS version, CIS profile, last scan timestamp, and compliance status for all 12 managed systems."
 
 ### ACTION 3: Click Add System
 - **CLICK** the blue **"Add System"** button in the top right
 
 ### NARRATOR:
-> "Now I'll add a new system to our infrastructure."
+> "Now I'll onboard a new system to our infrastructure."
 
 ### ACTION 4: Fill the form - Hostname
 - **CLICK** in the "Hostname" input field
-- **TYPE**: `staging-worker-01`
+- **TYPE**: `prod-db-03`
 
 ### ACTION 5: Fill the form - IP Address
 - **CLICK** in the "IP Address" input field
-- **TYPE**: `10.0.10.50`
+- **TYPE**: `10.0.1.50`
 
 ### ACTION 6: Fill the form - OS
 - **CLICK** the "Operating System" dropdown
-- **SELECT**: **"Ubuntu 22.04 LTS"** (it's the first option, just leave it)
+- **SELECT**: **"Ubuntu 22.04 LTS"**
 
 ### NARRATOR:
-> "I'm adding a new Ubuntu server called staging-worker-01 with IP 10.0.10.50."
+> "I'm adding a new production database server - prod-db-03 with IP 10.0.1.50."
 
 ### ACTION 7: Submit the form
 - **CLICK** the blue **"Add System"** button at the bottom
 
 ### ACTION 8: Watch the result
 - **WATCH** modal close
-- **WATCH** toast notification: "System 'staging-worker-01' added successfully!"
+- **WATCH** toast notification: "System 'prod-db-03' added successfully!"
 - **SCROLL** down to the bottom of the table
 
 ### NARRATOR:
-> "Perfect! The new system appears at the bottom of the table with a status of 'Compliant' and shows the current timestamp. This data is now persisted in localStorage."
+> "Perfect! The new system appears at the bottom with a status of 'Compliant' and shows the current timestamp. We now have 13 systems in our fleet."
 
 ---
 
-## ACT 4: Policies Deep Dive & Upload (50 seconds)
+## ACT 6: Policies Deep Dive (50 seconds)
 
 ### ACTION 1: Navigate to Policies
 - **CLICK** **"Policies (OPA)"** in the left sidebar
 
 ### NARRATOR:
-> "Let's look at the rule engine that powers our compliance checking. These are Open Policy Agent policies written in Rego."
+> "Let's examine the rule engine that powers our compliance checking."
 
-### ACTION 2: Show policies list
-- Move cursor over the policies list on the left
+### ACTION 2: Show policies count
+- **POINT** to "Active Policies (8)" header
 
 ### NARRATOR:
-> "We have 5 comprehensive policies covering SSH security, password quality, filesystem configuration, network hardening, and audit logging."
+> "We have 8 comprehensive CIS policies covering SSH security, password quality, filesystem configuration, network hardening, logging and auditing, bootloader configuration, inetd services, and system maintenance."
 
 ### ACTION 3: Select a policy
 - **CLICK** on **"CIS 5.2 SSH Server"** in the policy list
@@ -169,84 +239,97 @@
 - **SCROLL** within the code viewer slightly
 
 ### NARRATOR:
-> "Here's the actual Rego code with syntax highlighting. These are the rules that detected our SSH drift earlier. Notice the CIS control badges at the top - 5.2.1, 5.2.2, 5.2.10, and so on."
+> "Here's the actual Rego code with syntax highlighting. These are the rules that detected our SSH drift earlier. Notice the CIS control badges at the top - 5.2.1, 5.2.2, 5.2.3, 5.2.10, and 5.2.15."
 
-### ACTION 5: Point out features
-- Move cursor to line numbers
-- Move cursor to syntax highlighting
+### ACTION 5: Browse other policies
+- **CLICK** on **"CIS 6.1 System Maintenance"**
+- **WAIT** for code to load
 
 ### NARRATOR:
-> "This is policy-as-code - our security rules are version-controlled, tested, and portable across any stack. OPA is used by companies like Netflix and Pinterest."
+> "Here's another policy focusing on system file permissions - ensuring /etc/passwd, /etc/shadow, and /etc/group have correct permissions, and detecting world-writable files."
 
+### ACTION 6: Point out policy-as-code benefits
+- Move cursor over the code
+
+### NARRATOR:
+> "This is policy-as-code in action - our security rules are version-controlled, testable, and portable. OPA is used by companies like Netflix and Pinterest."
+
+---
+
+## ACT 7: Run New Benchmark (25 seconds)
+
+### ACTION 1: Return to Dashboard
+- **CLICK** "SentinelConfig" logo in sidebar (or click "Dashboard")
+
+### NARRATOR:
+> "Notice I can click the logo to quickly return to the dashboard from anywhere."
+
+### ACTION 2: Click Run New Benchmark
+- **CLICK** the blue **"Run New Benchmark"** button
+
+### NARRATOR:
+> "Let me trigger a full infrastructure scan."
+
+### ACTION 3: Watch the process
+- **OBSERVE** button text change to "Running..."  
+- **WATCH** toast: "Scanning infrastructure..."
+- **WAIT** 2 seconds
+- **WATCH** toast: "Benchmark complete. Fleet status updated."
+
+### ACTION 4: Show updated timestamps
+- **SCROLL** through systems table
+- **POINT** to "Last Checked" column
+
+### NARRATOR:
+> "All systems now show 'Just now' for their last check time. In a real environment, this would connect to your infrastructure via SSH or cloud APIs to fetch actual configuration data."
+
+---
+
+## ACT 8: Settings Configuration (30 seconds)
+
+### SCENARIO E: Platform Configuration
 
 ### ACTION 1: Navigate to Settings
 - **CLICK** **"Settings"** in the left sidebar
 
 ### NARRATOR:
-> "Finally, let's configure some system settings."
+> "Finally, let's configure some operational parameters."
 
 ### ACTION 2: Change scan frequency
 - **CLICK** the "Scan Frequency" dropdown
 - **SELECT**: **"Weekly"**
 
 ### NARRATOR:
-> "I'm changing scan frequency to weekly."
+> "I'm changing the scan frequency to weekly for this environment."
 
 ### ACTION 3: Toggle Azure
 - **SCROLL** down to Cloud Provider Integration section
-- **CLICK** the **Azure** toggle switch (it's currently OFF, click to turn it ON)
+- **CLICK** the **Azure** toggle switch (turn it ON)
 
 ### NARRATOR:
-> "And I'll enable Azure cloud scanning."
+> "And I'll enable Azure cloud scanning to discover and audit Azure VMs."
 
-### ACTION 4: Observe the state
-- **WAIT** 1 second
-- Point to the Azure toggle - it should be blue/ON
+### ACTION 4: Save settings
+- **CLICK** the "Save Changes" button
 
-### NARRATOR:
-> "Notice Azure is now ON - blue toggle switch."
-
-### ACTION 5: Save settings
-- **SCROLL** to find the "Save Changes" button
-- **CLICK** it
-
-### ACTION 6: Watch save confirmation
+### ACTION 5: Watch save confirmation
 - **WATCH** toast notification: "Settings saved successfully!"
 
 ### NARRATOR:
-> "Settings are saved and persisted in browser storage, so they'll remain even if we reload the page or close the browser."
+> "Settings are persisted to browser storage and will remain even after page refresh."
 
 ---
 
-## ACT 6: Dashboard Summary (15 seconds)
-
-### ACTION 1: Return to Dashboard
-- **CLICK** **"Dashboard"** in the sidebar
+## CLOSING (20 seconds)
 
 ### NARRATOR:
-> "Let me show you one final thing."
+> "To summarize: **SentinelConfig** provides continuous compliance monitoring across your entire fleet, instant drift detection with simulation capabilities, one-click automated remediation, transparent policy-as-code with 8 comprehensive CIS policies, and full system inspection - whether compliant or drifted. This transforms security from manual toil into an automated, enforceable process."
 
-### ACTION 2: Point to stats
-- Move cursor to **"Active Drifts"** card
-
-### NARRATOR:
-> "Notice we now have **zero** active drifts because we remediated db-node-02, and the compliance score automatically updated to 100%. Everything is connected and updates in real-time."
-
-### ACTION 3: Show systems table
-- **SCROLL** down to show the systems table
+### ACTION: Return to Dashboard
+- **CLICK** "SentinelConfig" logo
 
 ### NARRATOR:
-> "All three systems are now showing green Compliant badges. The platform continuously monitors, detects issues, and enables one-click fixes."
-
----
-
-## CLOSING (15 seconds)
-
-### NARRATOR:
-> "To summarize: **SentinelConfig** gives you continuous compliance monitoring, instant drift detection, automated remediation, extensible policy-as-code with OPA, and full data persistence. This transforms security from manual toil into an automated, enforceable process. Thank you."
-
-### ACTION: Pause on Dashboard view
-- Leave the dashboard visible for questions
+> "Thank you for watching. Questions?"
 
 ---
 
@@ -254,108 +337,81 @@
 
 ### If something goes wrong during the demo:
 
-**Problem:** Modal doesn't open when clicking drift badge  
-**Fix:** The system might already be compliant. Clear localStorage and refresh to reset demo state.
+**Problem:** Modal doesn't open when clicking badges  
+**Fix:** Refresh the page and ensure localStorage is cleared.
+
+**Problem:** Simulate Drift says "No compliant systems available"  
+**Fix:** You've drifted all systems. Remediate at least one first.
 
 **Problem:** New system doesn't appear  
 **Fix:** Scroll down in the table - new systems are added at the bottom.
 
-**Problem:** New policy doesn't appear  
-**Fix:** Check the policies list on the left - it should increment from 5 to 6 policies. The new policy will be at the bottom.
-
 **Problem:** Can't see the toast notifications  
-**Fix:** They appear in the top-right corner for 3 seconds. Look quickly!
+**Fix:**They appear in the top-right corner for 3 seconds. Look quickly!
 
-**Problem:** Upload Policy button doesn't work  
-**Fix:** Make sure you're on the Policies view. The button is in the top right.
+**Problem:** Clickable logo doesn't work  
+**Fix:** Ensure you're clicking directly on the "SentinelConfig" text or shield icon.
 
 ---
 
-## Step-by-Step Demo Flows
+## Quick Reference: Demo Flows
 
-### QUICK FLOW (2 minutes):
-1. Dashboard walkthrough (20s)
+### MINIMAL FLOW (2 minutes):
+1. Dashboard overview (20s)
 2. Click drift → Remediate (30s)
-3. Add system: staging-worker-01 (40s)
-4. Settings: change to Weekly, toggle Azure, save (30s)
+3. Simulate Drift demonstration (30s)
+4. Add system: prod-db-03 (40s)
 
-### FULL FLOW (4 minutes):
-1. Dashboard walkthrough (20s)
-2. Drift investigation and remediation (40s)
-3. Add system: staging-worker-01 (40s)
-4. Policies: view code + upload CIS 6.2 (50s)
-5. Settings configuration (30s)
-6. Dashboard summary (15s)
+### STANDARD FLOW (4 minutes):
+1. Dashboard overview (30s)
+2. Drift remediation (45s)
+3. Compliant system inspection (30s)
+4. Simulate Drift (40s)
+5. Add system (40s)
+6. Settings configuration (30s)
 
-### COMPREHENSIVE FLOW (5 minutes):
-All of the above + detailed explanations at each step
-
----
-
-## Mouse & Keyboard Actions Table
-
-| Step | Action Type | Target | What to Do |
-|------|------------|--------|------------|
-| Pre | Keyboard | Browser | F5 (Refresh) |
-| Pre | Keyboard | DevTools | F12 (Open) |
-| Pre | Mouse | DevTools | Clear localStorage |
-| 1.1 | Mouse | Drift Badge | Click "Drift Detected" |
-| 1.2 | Mouse | Modal | Click "Remediate" |
-| 2.1 | Mouse | Sidebar | Click "Systems" |
-| 2.2 | Mouse | Button | Click "Add System" |
-| 2.3 | Keyboard | Input | Type "staging-worker-01" |
-| 2.4 | Keyboard | Input | Type "10.0.10.50" |
-| 2.5 | Mouse | Button | Click "Add System" (submit) |
-| 3.1 | Mouse | Sidebar | Click "Policies (OPA)" |
-| 3.2 | Mouse | Policy List | Click "CIS 5.2 SSH Server" |
-| 3.3 | Mouse | Button | Click "Upload Policy" |
-| 3.4 | Keyboard | Input | Type "CIS 6.2 System Logging" |
-| 3.5 | Keyboard | Textarea | Type "Ensures auditd is configured" |
-| 3.6 | Mouse | Button | Click "Upload Policy" (submit) |
-| 4.1 | Mouse | Sidebar | Click "Settings" |
-| 4.2 | Mouse | Dropdown | Select "Weekly" |
-| 4.3 | Mouse | Toggle | Click Azure toggle |
-| 4.4 | Mouse | Button | Click "Save Changes" |
-| 5.1 | Mouse | Sidebar | Click "Dashboard" |
+### COMPREHENSIVE FLOW (6 minutes):
+All of the above + Policies deep dive (50s) + Run New Benchmark (25s)
 
 ---
 
-## Dialogue Script (Copy-Paste Ready)
+## Feature Highlights
 
-For presenters who want exact words:
+### 🎯 Interactive Features
+- ✅ **12 Managed Systems** - Web, DB, API, Workers, Storage, Mail, Monitoring, Load Balancer, VPN, Backup
+- ✅ **8 CIS Policies** - SSH, Password, Filesystem, Network, Audit, Bootloader, Inetd, Maintenance
+- ✅ **Simulate Drift** - Dynamic chaos injection for live demos
+- ✅ **Clickable Logo** - Quick navigation to Dashboard
+- ✅ **Clickable Systems** - Both compliant AND drift systems are interactive
+- ✅ **System Details Modal** - Inspect compliant systems with passing controls
+- ✅ **Run Benchmark** - Simulate infrastructure scanning
+- ✅ **Real-time Updates** - Compliance score and drift count update instantly
+- ✅ **Data Persistence** - All changes saved to localStorage
 
-**Opening:**  
-"Welcome to SentinelConfig - an automated security hardening platform. Let me show you how it monitors CIS Benchmark compliance across our infrastructure."
-
-**Stats Cards:**  
-"At the top, we have our key performance indicators. We're maintaining a 67% compliance rate across 3 systems. But we have 1 active drift - a red flag that needs immediate attention. Our systems are continuously monitored - last audit was 12 minutes ago."
-
-**Drift Detection:**  
-"Here's our systems table. Notice db-node-02 has a red 'Drift Detected' badge. Let's investigate. [CLICK] A modal opens showing the detailed audit report. The issue is CIS control 5.2.10 - SSH root login is not disabled. This is a critical security vulnerability."
-
-**Code Diff:**  
-"The configuration diff shows exactly what's wrong. Expected: PermitRootLogin no - but the actual value is yes. Someone manually enabled root login. We get a clear explanation of why this matters."
-
-**Remediation:**  
-"Now, instead of SSHing into the server manually, I'll fix this with one click. [CLICK REMEDIATE] Behind the scenes, SentinelConfig uses Terraform to apply the correct configuration. And there we go - db-node-02 is now compliant."
-
-**Add System:**  
-"Let's navigate to the Systems view. [CLICK] Here we have a comprehensive table with full system details. Now I'll add a new system. [CLICK ADD] I'm adding a new Ubuntu server called staging-worker-01 with IP 10.0.10.50. [SUBMIT] Perfect! The new system appears at the bottom with a Compliant status."
-
-**Policies:**  
-"Let's look at the rule engine. [CLICK POLICIES] These are Open Policy Agent policies written in Rego. We have 5 comprehensive policies. [CLICK SSH] Here's the actual code with syntax highlighting. This is policy-as-code - version-controlled and portable."
-
-**Upload Policy:**  
-"Now let me show you how easy it is to add custom policies. [CLICK UPLOAD POLICY] I'm creating a new policy for system logging - CIS 6.2. [TYPE NAME AND DESCRIPTION] [CLICK UPLOAD] And there it is - our new policy immediately appears in the list with 6 total policies now. This demonstrates how teams can quickly extend the platform with custom compliance rules."
-
-**Settings:**  
-"Finally, let's configure some settings. [CLICK SETTINGS] I'm changing scan frequency to weekly [SELECT] and enabling Azure scanning [TOGGLE]. Notice Azure is now ON. [CLICK SAVE] Settings saved and persisted."
-
-**Closing:**  
-"To summarize: SentinelConfig gives you continuous monitoring, instant drift detection, automated remediation, extensible policy-as-code, and full data persistence. This transforms security from manual toil into an automated process. Thank you."
+### 📊 Starting State
+- **Total Systems:** 12
+- **Compliant:** 8 (67%)
+- **Drifted:** 4 (db-node-02, api-gateway-01, storage-nas-01, vpn-server-01)
+- **Active Policies:** 8
+- **Compliance Score:** 67%
 
 ---
 
-**END OF SCREENPLAY**
+## Mouse & Keyboard Actions Reference
 
-*Good luck with your demo! Follow these instructions exactly and you'll deliver a professional, impressive presentation.*
+| Action | Target | Result |
+|--------|--------|--------|
+| Click red badge | Drifted system | Opens Drift Modal → Can remediate |
+| Click green badge | Compliant system | Opens System Details Modal → View passing controls |
+| Click "⚠️ Simulate Drift" | Dashboard button | Random compliant system → Drift injected |
+| Click "Run New Benchmark" | Dashboard button | All systems timestamps → Updated to "Just now" |
+| Click "SentinelConfig" logo | Sidebar | Navigate → Dashboard |
+| Click "Remediate" | Drift Modal | System status → Compliant (Score increases) |
+| Click "Add System" | Systems View | Add new system → Fleet expanded |
+| Click "Upload Policy" | Policies View | Upload .rego file → Policy added |
+
+---
+
+**END OF DEMO SCRIPT**
+
+*Good luck with your demo! This enhanced version showcases all the interactive features and realistic infrastructure management.*

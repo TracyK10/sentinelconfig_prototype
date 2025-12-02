@@ -1,14 +1,3 @@
-# SentinelConfig Application Documentation
-
-**Version:** 1.0  
-**Last Updated:** December 2025  
-**Target Audience:** Security Teams, DevOps Engineers, System Administrators, IT Stakeholders
-
----
-
-## Table of Contents
-
-1. [Introduction](#introduction)
 2. [The Problem: Why We Need SentinelConfig](#the-problem-why-we-need-sentinelconfig)
 3. [The Solution: How SentinelConfig Works](#the-solution-how-sentinelconfig-works)
 4. [Conceptual Architecture](#conceptual-architecture)
@@ -473,6 +462,75 @@ Azure Integration: ON
 
 ---
 
+### Interactive Features
+
+SentinelConfig includes several interactive features designed to enhance usability and enable dynamic demonstrations.
+
+#### Clickable Logo
+
+**Location**: Sidebar header
+
+**Behavior**: Clicking the "SentinelConfig" logo or shield icon navigates instantly to the Dashboard from any view.
+
+**Use Case**: Quick return to overview without navigating through menu items.
+
+#### Clickable System Badges
+
+Both compliant AND drift-detected systems are now fully interactive:
+
+**Green "Compliant" Badge:**
+- **Action**: Opens System Details Modal
+- **Content**:
+  - System information (IP, OS, CIS Profile, Last Scan)
+  - List of 6 passing CIS controls with green checkmarks
+  - "Secure Baseline Active" status indicator
+  - Single "Close" button (no remediation needed)
+
+**Red "Drift Detected" Badge:**
+- **Action**: Opens Drift Modal
+- **Content**:
+  - Failed CIS control details
+  - Configuration diff (expected vs. actual)
+  - Rationale for the security requirement
+  - "Remediate" button for one-click fix
+
+#### Simulate Drift (Chaos Mode)
+
+**Purpose**: Enable dynamic demonstrations of drift detection and compliance score changes.
+
+**Location**: Dashboard header (next to "Run New Benchmark")
+
+**Appearance**: Orange/red gradient button with warning emoji
+
+**Functionality**:
+
+1. **Target Selection**: Randomly selects one compliant system
+2. **Drift Injection**: Changes status to 'Drift Detected'
+3. **Impact**: Compliance score decreases, drift count increases
+4. **Notification**: Toast message identifies affected system
+
+**Use Cases**:
+- Live demonstrations
+- Training sessions
+- Testing remediation workflows
+
+#### Enhanced Run New Benchmark
+
+**New Behavior**: Full scanning simulation with loading states
+
+**Actions Performed**:
+1. Updates ALL systems' timestamps to "Just now"
+2. Shows 2-second loading state
+3. Displays completion toast
+
+#### Fleet Configuration
+
+**Managed Systems**: 12 diverse systems
+**Active Policies**: 8 comprehensive CIS policies (including new CIS 1.2, 2.1, and 6.1)
+**Initial State**: 67% compliance (4 drifted, 8 compliant)
+
+---
+
 ## Glossary
 
 ### CIS Benchmark
@@ -662,58 +720,6 @@ npm install
 # Start development server
 npm run dev
 ```
-
-### First-Time Setup
-
-1. **Access the Application**
-   - Open browser to http://localhost:5173
-   - You'll see the Dashboard with 3 pre-configured systems
-
-2. **Clear Demo Data (Optional)**
-   - Press F12 to open DevTools
-   - Navigate to Application → Local Storage
-   - Right-click → Clear
-   - Refresh page (F5)
-
-3. **Explore Features**
-   - Follow the `DEMO_SCRIPT.md` for a guided tour
-   - Or explore freely using the sidebar navigation
-
-### Sample Workflow
-
-```
-Day 1: Setup
-  → Access Dashboard
-  → Review compliance score
-  → Navigate through views to familiarize
-
-Day 2: Detect Drift
-  → Dashboard shows "1 Active Drift"
-  → Click red badge on db-node-02
-  → Review audit report
-  → Click "Remediate"
-  → Watch compliance score increase to 100%
-
-Day 3: Add System
-  → Navigate to Systems view
-  → Click "Add System"
-  → Enter staging-worker-01 details
-  → Observe new system in table
-
-Day 4: Custom Policy
-  → Navigate to Policies view
-  → Click "Upload Policy"
-  → Select sample_policies/cis_5_2_ssh_server.rego
-  → Add description
-  → Upload and view in code viewer
-
-Day 5: Configure Settings
-  → Navigate to Settings
-  → Set scan frequency to Weekly
-  → Enable Azure integration
-  → Save changes
-```
-
 ---
 
 ## Educational Context

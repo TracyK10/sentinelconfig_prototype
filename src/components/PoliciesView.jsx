@@ -160,6 +160,102 @@ deny[msg] {
     msg := "Audit logs must not be automatically deleted (use keep_logs)"
 }`,
     },
+    {
+      id: 6,
+      name: 'CIS 1.2 Bootloader Configuration',
+      description: 'Ensure bootloader password and permissions are configured',
+      controls: ['1.2.1', '1.2.2', '1.2.3'],
+      status: 'Active',
+      code: `package cis.bootloader
+
+import future.keywords.if
+
+# CIS 1.2.1: Ensure bootloader password is set
+deny[msg] {
+    not input.grub_config.password_set
+    msg := "Bootloader password must be configured"
+}
+
+# CIS 1.2.2: Ensure permissions on bootloader config are configured
+deny[msg] {
+    input.grub_file_permissions != "0600"
+    msg := "Bootloader config file must have 0600 permissions"
+}
+
+# CIS 1.2.3: Ensure authentication required for single user mode
+deny[msg] {
+    not input.single_user_auth_required
+    msg := "Authentication must be required for single user mode"
+}`,
+    },
+    {
+      id: 7,
+      name: 'CIS 2.1 Inetd Services',
+      description: 'Ensure unnecessary services are disabled',
+      controls: ['2.1.1', '2.1.2', '2.1.3', '2.1.4'],
+      status: 'Active',
+      code: `package cis.inetd
+
+import future.keywords.if
+
+# CIS 2.1.1: Ensure xinetd is not installed
+deny[msg] {
+    input.packages.xinetd.installed
+    msg := "xinetd package must not be installed"
+}
+
+# CIS 2.1.2: Ensure openbsd-inetd is not installed
+deny[msg] {
+    input.packages["openbsd-inetd"].installed
+    msg := "openbsd-inetd package must not be installed"
+}
+
+# CIS 2.1.3: Ensure rsh service is not enabled
+deny[msg] {
+    input.services.rsh.enabled
+    msg := "rsh service must be disabled"
+}
+
+# CIS 2.1.4: Ensure telnet service is not enabled
+deny[msg] {
+    input.services.telnet.enabled
+    msg := "telnet service must be disabled - use SSH instead"
+}`,
+    },
+    {
+      id: 8,
+      name: 'CIS 6.1 System Maintenance',
+      description: 'Ensure system file permissions and ownership are configured',
+      controls: ['6.1.1', '6.1.2', '6.1.3', '6.1.10'],
+      status: 'Active',
+      code: `package cis.maintenance
+
+import future.keywords.if
+
+# CIS 6.1.1: Ensure permissions on /etc/passwd are configured
+deny[msg] {
+    input.file_permissions["/etc/passwd"] != "0644"
+    msg := "/etc/passwd must have 0644 permissions"
+}
+
+# CIS 6.1.2: Ensure permissions on /etc/shadow are configured
+deny[msg] {
+    input.file_permissions["/etc/shadow"] != "0000"
+    msg := "/etc/shadow must have 0000 permissions"
+}
+
+# CIS 6.1.3: Ensure permissions on /etc/group are configured
+deny[msg] {
+    input.file_permissions["/etc/group"] != "0644"
+    msg := "/etc/group must have 0644 permissions"
+}
+
+# CIS 6.1.10: Ensure no world writable files exist
+deny[msg] {
+    file := input.world_writable_files[_]
+    msg := sprintf("World writable file found: %v", [file.path])
+}`,
+    },
   ];
 
   const [policies, setPolicies] = useState(initialPolicies);

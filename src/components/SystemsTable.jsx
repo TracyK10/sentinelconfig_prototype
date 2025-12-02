@@ -1,15 +1,18 @@
-const SystemsTable = ({ systems, onDriftClick }) => {
+const SystemsTable = ({ systems, onSystemClick }) => {
   const getStatusBadge = (status, systemId) => {
     if (status === 'Compliant') {
       return (
-        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+        <button
+          onClick={() => onSystemClick(systemId)}
+          className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800 hover:bg-green-200 transition-colors cursor-pointer"
+        >
           Compliant
-        </span>
+        </button>
       );
     } else {
       return (
         <button
-          onClick={() => onDriftClick(systemId)}
+          onClick={() => onSystemClick(systemId)}
           className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800 hover:bg-red-200 transition-colors"
         >
           Drift Detected

@@ -1,33 +1,43 @@
 # SentinelConfig - Security Dashboard Prototype
 
-A comprehensive React frontend prototype for a security dashboard application that automates security hardening based on CIS Benchmarks. Features full navigation, drift detection, automated remediation, and policy management.
+A comprehensive React frontend prototype for a security dashboard application that automates security hardening based on CIS Benchmarks. Features full navigation, drift detection, drift simulation, automated remediation, and policy management.
+
+> 📚 **Documentation:** See [APP_DOCUMENTATION.md](APP_DOCUMENTATION.md) for detailed feature explanations  
+> 🎬 **Demo Guide:** Follow [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for a step-by-step walkthrough
 
 ## ✨ Features
 
 ### 🏠 Dashboard View
-- 📊 **Real-time Compliance Monitoring** - Track compliance scores (92%) and active drifts
-- 🎯 **KPI Cards** - Compliance Score, Active Drifts, Last Audit timestamp
+- 📊 **Real-time Compliance Monitoring** - Track compliance scores (67%) across 12 managed systems
+- 🎯 **KPI Cards** - Compliance Score, Active Drifts (4), Last Audit timestamp
 - 🔍 **Drift Detection** - Identify configuration deviations with detailed audit reports
 - 🛠️ **Automated Remediation** - Fix compliance issues with one click
-- 📈 **System Overview** - Quick status view of managed systems
+- ⚠️ **Simulate Drift (Chaos Mode)** - Inject drift into random compliant systems for demos
+- 🔄 **Run New Benchmark** - Simulate infrastructure scanning with loading states
+- 📈 **System Overview** - Quick status view of 12 managed systems
+- 🖱️ **Clickable Systems** - Both drift AND compliant systems are interactive
 
 ### 🖥️ Systems View
-- **Detailed Systems Table** - 8 managed systems with comprehensive information
+- **Detailed Systems Table** - 12 managed systems with comprehensive information
   - Hostname, IP Address, OS Version, CIS Profile, Last Scan Date, Compliance Status
 - **Smart Filtering** - Filter by All, Compliant, or Drift Detected
 - **Add System Modal** - Onboard new systems with form validation
 - **Multi-OS Support** - Ubuntu, RHEL, Debian, CentOS profiles
+- **Compliant System Inspection** - View passing controls for compliant systems
 
 ### 📜 Policies (OPA) View
-- **5 Active Policies** - Comprehensive CIS Benchmark coverage:
+- **8 Active Policies** - Comprehensive CIS Benchmark coverage:
   - CIS 5.2 SSH Server Configuration
   - CIS 5.3 Password Quality
   - CIS 1.1 Filesystem Configuration
   - CIS 3.1 Network Configuration
   - CIS 4.1 Logging and Auditing
+  - CIS 1.2 Bootloader Configuration ⭐ NEW
+  - CIS 2.1 Inetd Services ⭐ NEW
+  - CIS 6.1 System Maintenance ⭐ NEW
 - **Syntax-Highlighted Code Viewer** - Professional Rego policy display
 - **CIS Control Mapping** - Visual badges for each control
-- **Policy Upload** - Simulated policy management
+- **Policy Upload** - Upload real .rego files with validation
 
 ### ⚙️ Settings View
 - **Scan Frequency** - Configure hourly, daily, or weekly scans
@@ -37,8 +47,11 @@ A comprehensive React frontend prototype for a security dashboard application th
 
 ### 🎭 Interactive UI
 - **Full Navigation** - Seamless switching between 4 views
+- **Clickable Logo** - Click SentinelConfig logo to return to Dashboard
 - **Active State Highlighting** - Visual feedback for current view
 - **Toast Notifications** - Real-time action feedback
+- **System Details Modal** - View compliant system passing controls
+- **Drift Modal** - Detailed audit reports with remediation
 - **Professional Design** - Enterprise-grade, clean interface
 
 ## 🚀 Quick Start
@@ -55,16 +68,18 @@ Open [http://localhost:5173](http://localhost:5173) to view the application.
 
 ## 🎬 Demo Flow
 
-Follow the included **DEMO_SCRIPT.md** for a professional 2-3 minute presentation:
+Follow the included **[DEMO_SCRIPT.md](DEMO_SCRIPT.md)** for a comprehensive 5-6 minute presentation:
 
-1. **Dashboard Overview** (30s) - View KPIs and system status
-2. **Drift Detection** (30s) - Click red badge, review CIS 5.2.10 failure
-3. **Remediation** (20s) - One-click fix, watch status change to green
-4. **Systems Deep Dive** (25s) - Explore detailed table and filtering
-5. **Policies Review** (20s) - View OPA Rego code and CIS controls
-6. **Settings Configuration** (20s) - Adjust scan frequency and cloud providers
+1. **Dashboard Overview** (40s) - View KPIs, 12 systems, compliance score (67%)
+2. **Drift Investigation** (45s) - Click red badge, review CIS 5.2.10 failure, remediate
+3. **Compliant System Inspection** (30s) - Click green badge, view passing controls
+4. **Simulate Drift (Chaos Mode)** (40s) - Inject drift, watch score drop dynamically
+5. **Add New System** (40s) - Onboard prod-db-03 to fleet
+6. **Policies Deep Dive** (50s) - View 8 OPA Rego policies with CIS controls
+7. **Run Benchmark** (25s) - Simulate infrastructure scan, update timestamps
+8. **Settings Configuration** (30s) - Adjust scan frequency and cloud providers
 
-See `DEMO_SCRIPT.md` for complete talking points and technical highlights.
+See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for complete talking points and technical highlights.
 
 ## 🛠️ Tech Stack
 
@@ -140,18 +155,22 @@ src/
 
 ## 📊 Mock Data
 
-### Systems (8 total)
-- **6 Compliant:** web-server-01, cache-redis-01, api-gateway-01, auth-server-01, email-relay-01, backup-server-01
-- **2 Drift Detected:** db-node-02, worker-node-03
-- **OS Mix:** Ubuntu 22.04/20.04, RHEL 8.5, Debian 11, CentOS 8
-- **IP Ranges:** 10.0.1.x - 10.0.5.x
+### Systems (12 total)
+- **8 Compliant:** web-server-01, cache-redis-01, worker-node-01, worker-node-02, mail-relay-01, monitor-prometheus-01, lb-haproxy-01, backup-server-01
+- **4 Drift Detected:** db-node-02, api-gateway-01, storage-nas-01, vpn-server-01
+- **OS Mix:** Ubuntu 22.04, RHEL 8.5, Debian 11
+- **IP Ranges:** 10.0.1.x - 10.0.9.x
+- **Initial Compliance:** 67% (8 compliant / 12 total)
 
-### Policies (5 active)
-- SSH Server (5 controls)
-- Password Quality (4 controls)
-- Filesystem Configuration (5 controls)
-- Network Configuration (4 controls)
-- Logging and Auditing (3 controls)
+### Policies (8 active)
+- SSH Server (5 controls) - CIS 5.2
+- Password Quality (4 controls) - CIS 5.3
+- Filesystem Configuration (5 controls) - CIS 1.1
+- Network Configuration (4 controls) - CIS 3.1
+- Logging and Auditing (3 controls) - CIS 4.1
+- Bootloader Configuration (3 controls) - CIS 1.2 ⭐ NEW
+- Inetd Services (4 controls) - CIS 2.1 ⭐ NEW
+- System Maintenance (4 controls) - CIS 6.1 ⭐ NEW
 
 ## 🔧 Available Scripts
 
@@ -162,8 +181,9 @@ src/
 
 ## 📖 Documentation
 
-- **DEMO_SCRIPT.md** - Step-by-step presentation guide with talking points
-- **walkthrough.md** (in `.gemini` artifacts) - Complete technical documentation
+- **[DEMO_SCRIPT.md](DEMO_SCRIPT.md)** - Complete step-by-step presentation guide (5-6 minutes)
+- **[APP_DOCUMENTATION.md](APP_DOCUMENTATION.md)** - Comprehensive feature documentation and security concepts
+- **walkthrough.md** (in `.gemini` artifacts) - Technical implementation details
 - **implementation_plan.md** (in `.gemini` artifacts) - Architecture and design decisions
 
 ## 🎓 Educational Context
